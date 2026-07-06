@@ -270,6 +270,51 @@
     <div class="pr-card fade-in">
      <div class="pr-header">
        <div>
+         <div class="pr-number">PR #925</div>
+         <div class="pr-title">Add sensitivity bounds for ATE via the Marginal Sensitivity Model (MSM)</div>
+       </div>
+       <div class="pr-merged">Merged July 2026</div>
+     </div>
+   
+     <ul class="pr-bullets">
+       <li>Implemented <code>SensitivityMSM</code>, a new <code>Sensitivity</code> subclass exposing <code>get_msm_bounds(gamma=[...])</code>, giving closed-form ATE bounds under the Marginal Sensitivity Model (Tan 2006; Dorn & Guo 2023; Dorn, Guo & Kallus 2024), model-agnostic across any learner exposing propensity scores and fitted outcome regressions</li>
+       <li>Added <code>get_potential_outcome_predictions()</code> on the base <code>Sensitivity</code> class to extract μ0/μ1 potential-outcome predictions from meta-learner output</li>
+       <li>Fixed a correctness bug caught in review: the initial implementation misread the X-learner's <code>return_components</code> output (two CATE estimates from tau models, not potential outcomes), silently degrading the bound — resolved by explicitly rejecting unsupported learners (X-learner, R-learner) with a clear <code>NotImplementedError</code> rather than misinterpreting their output</li>
+       <li>Added a Γ=1 ≈ true-ATE regression assertion to the test suite specifically to catch this class of error going forward, and moved the test to <code>BaseTLearner</code></li>
+       <li>Documented the Gamma (propensity odds-ratio) parameterization as distinct from the partial-R² robustness value used by EconML/DoWhy, framing the new method explicitly as fragility-diagnostic tooling consistent with the rest of the sensitivity module</li>
+       <li>Scoped deliberately to binary treatment and ATE only per maintainer discussion, closing Issue <code>#916</code> with <code>plot_msm_bounds()</code> and <code>breakdown_gamma()</code> explicitly deferred as tracked follow-ups</li>
+     </ul>
+   
+     <a href="https://github.com/uber/causalml/pull/925" target="_blank" rel="noopener" class="pr-link">
+       View Pull Request ↗
+     </a>
+   </div>
+
+    <div class="pr-card fade-in">
+     <div class="pr-header">
+       <div>
+         <div class="pr-number">PR #924</div>
+         <div class="pr-title">Add CatBoost documentation and test coverage for Explainer</div>
+       </div>
+       <div class="pr-merged">Merged July 2026</div>
+     </div>
+   
+     <ul class="pr-bullets">
+       <li>Investigated an issue requesting <code>CatBoostRegressor</code> support as the <code>model_tau</code> estimator in <code>Explainer</code> when <code>method="auto"</code>, and verified that current CatBoost versions already expose <code>feature_importances_</code> after fitting — the existing implementation already worked correctly</li>
+       <li>Updated the <code>Explainer</code> documentation to explicitly mention CatBoost support for <code>model_tau</code>, closing the gap between actual and documented behavior</li>
+       <li>Added a regression test using <code>CatBoostRegressor</code> with <code>pytest.importorskip("catboost")</code> to validate <code>Explainer(method="auto")</code> going forward</li>
+       <li>Refined the PR based on maintainer feedback, keeping the change scoped to documentation and test coverage rather than introducing unnecessary implementation changes</li>
+       <li>Closed Issue <code>#826</code>, improving CI reliability by validating CatBoost compatibility without altering existing functionality</li>
+     </ul>
+   
+     <a href="https://github.com/uber/causalml/pull/924" target="_blank" rel="noopener" class="pr-link">
+       View Pull Request ↗
+     </a>
+   </div>
+
+    <div class="pr-card fade-in">
+     <div class="pr-header">
+       <div>
          <div class="pr-number">PR #921</div>
          <div class="pr-title">Polish Polars support and add bootstrap CI test coverage</div>
        </div>
