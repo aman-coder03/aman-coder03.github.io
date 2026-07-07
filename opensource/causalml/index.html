@@ -268,6 +268,32 @@
  
   <div class="pr-list">
 
+
+   <div class="pr-card fade-in">
+    <div class="pr-header">
+      <div>
+        <div class="pr-number">PR #930</div>
+        <div class="pr-title">Add DR and plug-in T scoring metrics for CATE model evaluation</div>
+      </div>
+      <div class="pr-merged">Merged July 2026</div>
+    </div>
+  
+    <ul class="pr-bullets">
+      <li>Implemented <code>compute_dr_pseudo_outcomes()</code> to construct cross-fitted doubly robust (AIPW) pseudo-outcomes, enabling observed-data evaluation of CATE models without requiring access to true counterfactual outcomes</li>
+      <li>Added <code>dr_score()</code>, a new CATE evaluation metric that measures mean squared error between model-predicted treatment effects and DR pseudo-outcomes, providing a principled surrogate metric for model selection</li>
+      <li>Implemented <code>plug_in_t_score()</code>, which evaluates CATE estimators against a cross-fitted plug-in T-Learner proxy, offering a complementary baseline for treatment effect estimation accuracy</li>
+      <li>Designed reusable evaluation utilities so DR pseudo-outcomes can be computed once and shared across multiple metrics, integrating seamlessly with the existing <code>rate_score()</code> workflow without redundant nuisance model fitting</li>
+      <li>Added optional half-sample bootstrap confidence intervals for both scoring metrics, following the statistical inference framework already established by <code>rate_score()</code></li>
+      <li>Resolved reviewer-identified robustness issues by replacing <code>KFold</code> with <code>StratifiedKFold</code> during cross-fitting, preventing failures on highly imbalanced treatment assignments common in observational datasets</li>
+      <li>Refined the API after code review by removing statistically uninformative p-values from MSE-based loss metrics, updating documentation, and ensuring consistency with the underlying statistical interpretation</li>
+      <li>Added comprehensive regression tests covering pseudo-outcome construction, model ranking, bootstrap confidence intervals, imbalanced treatment edge cases, compatibility with <code>rate_score()</code>, and overall numerical stability across supported Python versions</li>
+    </ul>
+  
+    <a href="https://github.com/uber/causalml/pull/930" target="_blank" rel="noopener" class="pr-link">
+      View Pull Request ↗
+    </a>
+  </div>
+
    <div class="pr-card fade-in">
     <div class="pr-header">
       <div>
@@ -290,8 +316,7 @@
     <a href="https://github.com/uber/causalml/pull/923" target="_blank" rel="noopener" class="pr-link">
       View Pull Request ↗
     </a>
-  </div>
-
+   </div>
    
     <div class="pr-card fade-in">
      <div class="pr-header">
