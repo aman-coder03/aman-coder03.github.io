@@ -268,6 +268,36 @@
  
   <div class="pr-list">
 
+   <div class="pr-card fade-in">
+  <div class="pr-header">
+    <div>
+      <div class="pr-number">PR #923</div>
+      <div class="pr-title">Add <code>return_components</code> support to the R-Learner</div>
+    </div>
+    <div class="pr-merged">Merged July 2026</div>
+  </div>
+
+  <ul class="pr-bullets">
+    <li>Implemented <code>return_components</code> support for both <code>BaseRLearner</code> and <code>BaseRClassifier</code>, extending <code>predict()</code> and <code>fit_predict()</code> with a consistent API matching the existing T- and X-Learners</li>
+
+    <li>Exposed the R-Learner's nuisance components with learner-specific semantics by returning <code>yhat</code> (outcome model predictions, E[Y|X]) and <code>p</code> (propensity score estimates, E[W|X]) required for CATE validation and diagnostics</li>
+
+    <li>Added the same API safeguards as other meta-learners by preventing simultaneous use of <code>return_ci</code> and <code>return_components</code>, ensuring consistent behavior across the library</li>
+
+    <li>Fitted the nuisance outcome model after cross-validation to enable inference-time retrieval of <code>yhat</code> without altering the original R-Learner estimation procedure</li>
+
+    <li>Resolved multiple review-driven edge cases by recomputing propensity scores only when <code>return_components=True</code>, preserving backward compatibility and the original performance of standard <code>predict()</code> while avoiding stale training propensities on unseen data</li>
+
+    <li>Added comprehensive regression tests covering <code>BaseRLearner</code>, <code>BaseRClassifier</code>, and <code>XGBRRegressor</code>, including different-sized prediction inputs, missing propensity model handling, and mutual exclusion between <code>return_ci</code> and <code>return_components</code></li>
+
+    <li>Updated the synthetic dataset utilities to maintain backward compatibility after the API refinement and ensured all existing and new tests passed across supported Python versions before merge</li>
+  </ul>
+
+  <a href="https://github.com/uber/causalml/pull/923" target="_blank" rel="noopener" class="pr-link">
+    View Pull Request ↗
+  </a>
+</div>
+
    
     <div class="pr-card fade-in">
      <div class="pr-header">
