@@ -268,6 +268,26 @@
  
   <div class="pr-list">
 
+   <div class="pr-card fade-in">
+    <div class="pr-header">
+      <div>
+        <div class="pr-number">PR #933</div>
+        <div class="pr-title">Improve SensitivityMSM robustness and test coverage</div>
+      </div>
+      <div class="pr-merged">Merged July 2026</div>
+    </div>
+  
+    <ul class="pr-bullets">
+      <li>Replaced the learner blocklist with a subclass-aware validation mechanism, ensuring all supported S-, T-, and DR-Learner implementations are accepted while unsupported learner families continue to raise informative errors</li>
+      <li>Expanded <code>SensitivityMSM</code> test coverage to include S-, T-, and DR-Learners along with a concrete learner subclass, improving regression protection across supported learner families</li>
+      <li>Made MSM sensitivity tests deterministic by seeding synthetic data generation with the repository's shared <code>RANDOM_SEED</code>, ensuring reproducible test execution across environments</li>
+      <li>Added propensity clipping within the MSM bound computation to improve numerical stability when estimated propensity scores are extremely close to 0 or 1, preventing divide-by-zero and floating-point instability</li>
+    </ul>
+  
+    <a href="https://github.com/uber/causalml/pull/933" target="_blank" rel="noopener" class="pr-link">
+      View Pull Request ↗
+    </a>
+  </div>
 
    <div class="pr-card fade-in">
     <div class="pr-header">
