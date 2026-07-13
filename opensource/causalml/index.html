@@ -271,6 +271,27 @@
    <div class="pr-card fade-in">
     <div class="pr-header">
       <div>
+        <div class="pr-number">PR #935</div>
+        <div class="pr-title">Add R-loss (rlearner_score) for CATE model evaluation</div>
+      </div>
+      <div class="pr-merged">Merged July 2026</div>
+    </div>
+  
+    <ul class="pr-bullets">
+      <li>Added <code>rlearner_score()</code> to <code>causalml.metrics</code>, enabling standalone R-loss evaluation for fitted CATE models with bootstrap confidence intervals and feature parity with EconML's <code>RScorer</code></li>
+      <li>Introduced <code>compute_r_residuals()</code> for reusable cross-fitted outcome and treatment residual estimation, while resolving circular import issues between the metrics and meta-learner modules</li>
+      <li>Refactored <code>BaseRLearner.fit()</code> to reuse the shared residual computation pipeline, eliminating duplicated nuisance-fitting logic and improving maintainability</li>
+      <li>Optimized training performance by adding a <code>compute_w_residual</code> flag to avoid redundant propensity estimation, eliminating an approximately 4× slowdown identified during code review, and added comprehensive test coverage for correctness, confidence intervals, and imbalanced treatment scenarios</li>
+    </ul>
+  
+    <a href="https://github.com/uber/causalml/pull/935" target="_blank" rel="noopener" class="pr-link">
+      View Pull Request ↗
+    </a>
+  </div>
+
+   <div class="pr-card fade-in">
+    <div class="pr-header">
+      <div>
         <div class="pr-number">PR #933</div>
         <div class="pr-title">Improve SensitivityMSM robustness and test coverage</div>
       </div>
