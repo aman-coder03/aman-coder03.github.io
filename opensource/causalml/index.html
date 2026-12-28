@@ -268,6 +268,83 @@
  
   <div class="pr-list">
 
+   
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1309</div>
+          <div class="pr-title">Validate <code>replaced_feature</code> in <code>SensitivityRandomReplace</code></div>
+        </div>
+        <div class="pr-merged">Merged Dec 2026</div>
+      </div>
+      <ul class="pr-bullets">
+        <li>Fixed a validation gap in <code>SensitivityRandomReplace</code> where a feature outside <code>inference_features</code> could be replaced in the DataFrame without changing the features actually passed to the learner</li>
+        <li>Added validation to ensure <code>replaced_feature</code> belongs to <code>inference_features</code>, raising a clear <code>ValueError</code> for invalid feature selections</li>
+        <li>Preserved existing automatic feature selection and valid feature replacement behavior without changing the supported workflow</li>
+        <li>Added a regression test for invalid feature selection, closing Issue <code>#1307</code>; all 15 CI checks passed before merge</li>
+      </ul>
+      <a href="https://github.com/uber/causalml/pull/1309" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1264</div>
+          <div class="pr-title">Fix negative decrease delta handling in uplift classification</div>
+        </div>
+        <div class="pr-merged">Merged Dec 2026</div>
+      </div>
+      <ul class="pr-bullets">
+        <li>Fixed <code>make_uplift_classification()</code> so negative values supplied through <code>delta_uplift_decrease_dict</code> generate the intended negative treatment effect instead of producing an invalid class proportion</li>
+        <li>Used the absolute decrease magnitude when calculating class proportions and validated that the magnitude does not exceed <code>positive_class_proportion</code></li>
+        <li>Maintained compatibility with existing positive-magnitude inputs while adding support for negative signed values used in the Quickstart example</li>
+        <li>Added regression coverage for negative decrease values and validation for both positive and negative values that exceed the allowed magnitude, closing Issue <code>#1263</code>; all 15 CI checks passed</li>
+      </ul>
+      <a href="https://github.com/uber/causalml/pull/1264" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1087</div>
+          <div class="pr-title">Fix DRIVLearner argument forwarding and bootstrap</div>
+        </div>
+        <div class="pr-merged">Merged Dec 2026</div>
+      </div>
+      <ul class="pr-bullets">
+        <li>Corrected argument forwarding from <code>fit_predict()</code> to <code>fit()</code> so DRIVLearner parameters are passed in the intended order</li>
+        <li>Fixed <code>pZ</code> propagation through <code>estimate_ate()</code>, <code>fit_predict()</code>, and bootstrap estimation, including the fallback to the fitted assignment propensity when <code>pZ</code> is omitted</li>
+        <li>Updated propensity validation to allow zero-valued scores for DRIVLearner's non-compliance setting while preserving the default validation behavior for other learners</li>
+        <li>Added regression tests for argument forwarding, zero-valued propensity scores, and <code>estimate_ate(bootstrap_ci=True)</code> without an explicit <code>pZ</code>; incorporated maintainer feedback and rebased the changes before merge</li>
+      </ul>
+      <a href="https://github.com/uber/causalml/pull/1087" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1072</div>
+          <div class="pr-title">Fix R-Learner ATE standard error calculation</div>
+        </div>
+        <div class="pr-merged">Merged Nov 2026</div>
+      </div>
+      <ul class="pr-bullets">
+        <li>Corrected the standard error calculation in <code>BaseRLearner.estimate_ate()</code> by moving the sample-size division inside the square root, so uncertainty scales correctly with the number of observations</li>
+        <li>Added a regression test to verify the corrected standard error and resulting confidence interval</li>
+        <li>Closed Issue <code>#1071</code> and passed all 15 CI checks before the change was merged</li>
+      </ul>
+      <a href="https://github.com/uber/causalml/pull/1072" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+
+   
    <div class="pr-card fade-in">
     <div class="pr-header">
       <div>
