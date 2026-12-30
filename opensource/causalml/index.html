@@ -269,6 +269,50 @@
   <div class="pr-list">
 
    
+   <div class="pr-card fade-in">
+     <div class="pr-header">
+       <div>
+         <div class="pr-number">PR #1377</div>
+         <div class="pr-title">Handle zero normalization scale in uplift metrics</div>
+       </div>
+       <div class="pr-merged">Merged Dec 2026</div>
+     </div>
+   
+     <ul class="pr-bullets">
+       <li>Added a shared validation helper to detect zero normalization scales across uplift evaluation metrics, preventing invalid normalized results such as <code>NaN</code> and <code>inf</code></li>
+       <li>Updated <code>get_cumgain()</code>, <code>get_qini()</code>, <code>get_tmlegain()</code>, and <code>get_tmleqini()</code> to raise a clear <code>ValueError</code> when normalization is not possible</li>
+       <li>Preserved existing normalization behavior when the scale is non-zero, maintaining backward compatibility for valid inputs</li>
+       <li>Added regression tests covering all four functions and the public <code>auuc_score()</code> and <code>qini_score()</code> APIs; all 52 tests in <code>tests/test_visualize.py</code> passed</li>
+       <li>Closed Issue <code>#1376</code> and passed all 15 CI checks before merge</li>
+     </ul>
+   
+     <a href="https://github.com/uber/causalml/pull/1377" target="_blank" rel="noopener" class="pr-link">
+       View Pull Request ↗
+     </a>
+   </div>
+
+   <div class="pr-card fade-in">
+     <div class="pr-header">
+       <div>
+         <div class="pr-number">PR #1375</div>
+         <div class="pr-title">Validate comparison groups in FilterSelect.filter_D</div>
+       </div>
+       <div class="pr-merged">Merged Dec 2026</div>
+     </div>
+   
+     <ul class="pr-bullets">
+       <li>Added upfront validation in <code>FilterSelect.filter_D()</code> to ensure the dataset contains the requested control group and at least one treatment group</li>
+       <li>Replaced silent zero-score results with a clear <code>ValueError</code> when either the control group or all treatment groups are missing</li>
+       <li>Preserved existing behavior for individual feature bins that do not contain control observations, avoiding unintended changes to per-bin processing</li>
+       <li>Added regression tests covering both missing-group scenarios across KL, ED, and Chi methods; all 68 tests in <code>tests/test_feature_selection.py</code> passed</li>
+       <li>Closed Issue <code>#1374</code> and passed all 15 CI checks before merge</li>
+     </ul>
+   
+     <a href="https://github.com/uber/causalml/pull/1375" target="_blank" rel="noopener" class="pr-link">
+       View Pull Request ↗
+     </a>
+   </div>
+
     <div class="pr-card fade-in">
       <div class="pr-header">
         <div>
