@@ -268,7 +268,72 @@
  
   <div class="pr-list">
 
-   
+     <div class="pr-card fade-in">
+       <div class="pr-header">
+         <div>
+           <div class="pr-number">PR #1486</div>
+           <div class="pr-title">Fix T-Learner <code>fit_predict</code> return flag validation</div>
+         </div>
+         <div class="pr-merged">Merged Dec 2026</div>
+       </div>
+     
+       <ul class="pr-bullets">
+         <li>Added validation in <code>BaseTLearner.fit_predict()</code> to reject simultaneous use of <code>return_ci=True</code> and <code>return_components=True</code>, preventing conflicting prediction return formats</li>
+         <li>Ensured consistent API behavior by matching the existing mutually exclusive flag validation in <code>BaseTLearner.predict()</code></li>
+         <li>Added parametrized regression tests covering both <code>BaseTRegressor</code> and <code>BaseTClassifier</code></li>
+         <li>Verified that invalid argument combinations raise the expected <code>ValueError</code> before model fitting, preventing unexpected nested return structures</li>
+         <li>Closed Issue <code>#1485</code> and passed all 15 CI checks before merge</li>
+       </ul>
+     
+       <a href="https://github.com/uber/causalml/pull/1486" target="_blank" rel="noopener" class="pr-link">
+         View Pull Request ↗
+       </a>
+     </div>
+     
+     <div class="pr-card fade-in">
+       <div class="pr-header">
+         <div>
+           <div class="pr-number">PR #1479</div>
+           <div class="pr-title">Fix <code>MatchOptimizer</code> minimum group size boundary</div>
+         </div>
+         <div class="pr-merged">Merged Dec 2026</div>
+       </div>
+     
+       <ul class="pr-bullets">
+         <li>Fixed a boundary condition in <code>MatchOptimizer</code> where matching results were incorrectly rejected even when each group contained exactly the required minimum number of users</li>
+         <li>Updated the minimum group size comparison to accept groups that meet the configured threshold, correcting the previous boundary behavior</li>
+         <li>Updated the related error message to accurately reflect the minimum group size requirement</li>
+         <li>Added a regression test covering the exact minimum group size boundary to prevent future regressions</li>
+         <li>Closed Issue <code>#1478</code>; all 93 tests in <code>tests/test_match.py</code> passed, along with all 15 CI checks</li>
+       </ul>
+     
+       <a href="https://github.com/uber/causalml/pull/1479" target="_blank" rel="noopener" class="pr-link">
+         View Pull Request ↗
+       </a>
+     </div>
+     
+     <div class="pr-card fade-in">
+       <div class="pr-header">
+         <div>
+           <div class="pr-number">PR #1467</div>
+           <div class="pr-title">Handle zero feature importance normalization in <code>Explainer</code></div>
+         </div>
+         <div class="pr-merged">Merged Dec 2026</div>
+       </div>
+     
+       <ul class="pr-bullets">
+         <li>Fixed an issue in <code>Explainer.default_importance()</code> where normalized feature importances became <code>NaN</code> when all features had zero importance</li>
+         <li>Added a zero-total-importance check to prevent division by zero during feature importance normalization</li>
+         <li>Preserved zero-valued feature importances when their total is zero, while maintaining existing normalization behavior when the total importance is positive</li>
+         <li>Added a regression test using <code>DecisionTreeRegressor</code> with a constant target to verify correct handling of zero feature importances</li>
+         <li>Closed Issue <code>#1466</code>; the full <code>tests/test_meta_learners.py</code> suite passed with 186 passed and 2 skipped, and all 15 CI checks passed</li>
+       </ul>
+     
+       <a href="https://github.com/uber/causalml/pull/1467" target="_blank" rel="noopener" class="pr-link">
+         View Pull Request ↗
+       </a>
+     </div>
+
    <div class="pr-card fade-in">
      <div class="pr-header">
        <div>
