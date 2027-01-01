@@ -268,6 +268,51 @@
  
   <div class="pr-list">
 
+   
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1554</div>
+          <div class="pr-title">Validate mutually exclusive return flags in BaseDRLearner.fit_predict()</div>
+        </div>
+        <div class="pr-merged">Merged Dec 2026</div>
+      </div>
+    
+      <ul class="pr-bullets">
+        <li>Added validation in <code>BaseDRLearner.fit_predict()</code> to reject simultaneous use of <code>return_ci=True</code> and <code>return_components=True</code></li>
+        <li>Ensured that conflicting return options raise a clear <code>ValueError</code> before model fitting, preventing unexpected nested return structures</li>
+        <li>Aligned argument validation with the existing behavior of <code>BaseRLearner</code> and <code>BaseTLearner</code>, improving API consistency across CausalML meta-learners</li>
+        <li>Added parametrized regression tests covering both <code>BaseDRRegressor</code> and <code>BaseDRClassifier</code></li>
+        <li>Closed Issue <code>#1552</code> and passed all 15 CI checks before merge</li>
+      </ul>
+    
+      <a href="https://github.com/uber/causalml/pull/1554" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+    
+    <div class="pr-card fade-in">
+      <div class="pr-header">
+        <div>
+          <div class="pr-number">PR #1541</div>
+          <div class="pr-title">Validate method argument in compute_r_residuals</div>
+        </div>
+        <div class="pr-merged">Merged Dec 2026</div>
+      </div>
+    
+      <ul class="pr-bullets">
+        <li>Added input validation to <code>compute_r_residuals()</code>, restricting the <code>method</code> argument to the supported values <code>"predict"</code> and <code>"predict_proba"</code></li>
+        <li>Introduced a clear <code>ValueError</code> for unsupported method values, preventing silent fallback to <code>predict()</code> and unintended residual calculations</li>
+        <li>Improved API reliability by ensuring invalid arguments are rejected explicitly rather than silently accepted</li>
+        <li>Added parametrized regression tests covering invalid method values to verify the expected validation behavior</li>
+        <li>Closed Issue <code>#1540</code> and passed all 15 CI checks before merge</li>
+      </ul>
+    
+      <a href="https://github.com/uber/causalml/pull/1541" target="_blank" rel="noopener" class="pr-link">
+        View Pull Request ↗
+      </a>
+    </div>
+
      <div class="pr-card fade-in">
        <div class="pr-header">
          <div>
